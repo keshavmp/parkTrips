@@ -39,14 +39,19 @@ router.get("/:name", async (request, response) =>{
         //first api call
         
         const url=`https://geocoding-api.open-meteo.com/v1/search?name=${wanted.destination}&count=1&language=en&format=json`;
-        const geoResponse=await fetch(url);
+        console.log("destination", wanted.destination);
+        const geoResponse=await fetch(url);                  
         const data=await geoResponse.json();
         const location=data.results[0];
+        console.log("geocoding data:", data);                  
+
 
         //second api call
         const second=`https://api.open-meteo.com/v1/forecast?latitude=${location.latitude}&longitude=${location.longitude}&daily=temperature_2m_max,temperature_2m_min&timezone=auto&temperature_unit=fahrenheit`;
         const second_response=await fetch(second);
         const forecast=await second_response.json();
+
+        console.log("Forecast:", forecast);
 
         const dates=forecast.daily.time;
         const mins=forecast.daily.temperature_2m_min;
