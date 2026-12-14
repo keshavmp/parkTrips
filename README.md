@@ -11,4 +11,4 @@ APIs: Open-Meteo Geocoding API (https://open-meteo.com/en/docs/geocoding-api), O
 
 Contact Email: knarasim@terpmail.umd.edu
 
-Deployed App Link: 
+Deployed App Link: https://parktrips.onrender.com/
