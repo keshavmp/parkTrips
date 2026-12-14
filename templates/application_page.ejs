@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<title>Application</title>
+     <link rel="stylesheet" href="/style.css" type="text/css">
+     <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <h1>Application Form</h1>
+
+    <h2> Let's make memories for a lifetime!</h2>
+
+    <form action="/applications" method="post">
+    <fieldset>
+        <strong> First Name: </strong> <input type="text" id="first_name" name="first_name" required> 
+        <strong> Last Name: </strong> <input type="text" id="last_name" name="last_name" required> <br><br>
+        <strong> Email Address: </strong> <input type="text" id="email" name="email" required> <br><br>
+        <strong>State: </strong> <input type="text" id="state" name="state" required> <br><br>
+        <strong> Party Size: </strong> <input type="text" id="party_size" name="party_size" required > <br><br>
+
+        <label> Select a trip from below!</label> <br>
+                
+            <select id="selected_trip" name="trip" required>
+                <%- trip_list %>
+            </select>
+        <br><br>
+
+
+        <strong>Reason </strong> <br>
+        <textarea id="reason" name="reason" rows="5" cols="75" ></textarea>
+        <br><br>
+        
+    </fieldset>
+
+    <br>
+
+    <input type="reset" />
+	<input type="submit" value="Submit Application"/>
+
+    </form>
+
+</body>

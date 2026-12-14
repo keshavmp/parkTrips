@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<title>Trip Offerings</title>
+     <link rel="stylesheet" href="/style.css" type="text/css">
+     <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <h1> <%= name %></h1>
+
+    <h2> <%=short_description%> </h2>
+
+    <p> <%=long_description%> </p>
+
+    <hr>
+     
+    <p> Starting Location <br>
+        <strong> <%=start%></strong>
+    </p>
+
+     <p> Destination Location <br>
+        <strong> <%=destination%></strong>
+    </p>
+
+  
+    <p> Region <br>
+        <strong> <%=region%></strong>
+    </p>
+
+     <p> Season<br>
+        <strong> <%=season%></strong>
+    </p>
+
+
+    <p> Duration <br>
+        <strong> <%=days%> days</strong>
+    </p>
+
+     <p> Price <br>
+        <strong> $<%=price%> per person</strong>
+    </p>
+
+
+    <p> Capacity <br>
+        <strong> <%=capacity%> people</strong>
+    </p>
+    <p> Spots_taken<br>
+        <strong> <%=spots_taken%> people</strong>
+    </p>
+
+    <p> Weather at Destination<br>
+        <%- weather %>
+    </p>
+
+
+
+
+    <hr>
+
+
+
+    <strong> Trip Highlighlights</strong>
+
+    <%- trip_list %>
+
+</body>
+</html>
+
+
+
+
+
