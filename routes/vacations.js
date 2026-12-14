@@ -53,17 +53,25 @@ router.get("/:name", async (request, response) =>{
 
         console.log("Forecast:", forecast);
 
-        const dates=forecast.daily.time;
-        const mins=forecast.daily.temperature_2m_min;
-        const maxes=forecast.daily.temperature_2m_max;
+        let weather="";
 
-        let weather = "<table><thead><tr><th>Date</th><th>Minimum Temperature</th><th>Maximum Temperature</th></tr></thead><tbody>";
+        if (forecast.daily){
+            const dates=forecast.daily.time;
+            const mins=forecast.daily.temperature_2m_min;
+            const maxes=forecast.daily.temperature_2m_max;
 
-        dates.forEach((date, index) => {
-            weather+=`<tr><td> ${date}</td><td> ${mins[index]}</td><td> ${maxes[index]}</td></tr>`
-        });
+            weather += "<table><thead><tr><th>Date</th><th>Minimum Temperature</th><th>Maximum Temperature</th></tr></thead><tbody>";
 
-        weather+="</tbody></table>";
+            dates.forEach((date, index) => {
+                weather+=`<tr><td> ${date}</td><td> ${mins[index]}</td><td> ${maxes[index]}</td></tr>`
+            });
+
+            weather+="</tbody></table>";
+        }else{
+            weather = "Forecast Unavailable";
+        }
+
+        
 
 
 
